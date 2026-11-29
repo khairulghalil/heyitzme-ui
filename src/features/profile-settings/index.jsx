@@ -129,6 +129,36 @@ function ProfileSettings() {
     setConfirmNewPassword("");
   };
 
+  const handleRenew = async () => {
+    try {
+      const response = await fetch(
+        "http://192.168.0.157:8787/api/payment/checkout",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            type: "upgrade",
+            plan: "basic",
+            gatewayCode: "MB2U0227",
+          }),
+        },
+      );
+
+      const data = await response.json();
+
+      window.location.href = data.data.paymentUrl;
+
+      if (!response.ok) {
+        throw new Error(data.message || "Payment checkout failed");
+      }
+    } catch (error) {
+      console.error("Checkout error:", error);
+    }
+  };
+
   useEffect(() => {
     if (!isAuthenticated(username) || !profile) {
       navigate(`/${username}`);
@@ -346,7 +376,7 @@ function ProfileSettings() {
                 <div className="input text-start col-10">
                   <div className="d-flex justify-content-between align-items-center">
                     <p>Valid Until</p>
-                    <span className={`action`} onClick={() => null}>
+                    <span className={`action`} onClick={() => handleRenew()}>
                       Renew Subscription
                     </span>
                   </div>
