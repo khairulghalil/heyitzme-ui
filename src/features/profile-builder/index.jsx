@@ -643,7 +643,7 @@ function ProfileBuilder({ type }) {
         show={true}
         onHide={() => setShowSubscription(false)}
         type="update"
-        selectedPlan={"premium"}
+        selectedPlan={"basic"}
       /> */}
 
       <Modal

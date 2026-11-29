@@ -45,6 +45,16 @@
     }
   }
 
+  .subscription-header {
+    i {
+      display: inline-block;
+      font-size: 25px;
+      color: rgba(255, 255, 255, 0.509);
+      cursor: pointer;
+      margin: 7px 0 0 14px;
+    }
+  }
+
   .subscription-card {
     position: relative;
     background: linear-gradient(155deg, #57575737 0%, #07070774 100%);
@@ -61,6 +71,18 @@
       .badge-wrapper {
         padding: 0;
         text-align: left;
+
+        &.small {
+          span {
+            width: 120px !important;
+            font-size: 11px;
+            padding: 3px 6px;
+
+            .badge-icon {
+              font-size: 11px !important;
+            }
+          }
+        }
 
         span {
           text-align: center;
