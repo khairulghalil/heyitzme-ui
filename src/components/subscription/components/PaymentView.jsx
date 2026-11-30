@@ -7,7 +7,7 @@ import { bankList } from "../../../constants";
 const FPX_BANKS = bankList;
 
 function PaymentView({ planSelected }) {
-  const [selectedBank, setSelectedBank] = useState(FPX_BANKS[0]);
+  const [selectedBank, setSelectedBank] = useState("");
   const [bankSearch, setBankSearch] = useState("");
   const [showBankModal, setShowBankModal] = useState(false);
   const filteredBanks = FPX_BANKS.filter((bank) =>
@@ -132,7 +132,9 @@ function PaymentView({ planSelected }) {
                     aria-haspopup="dialog"
                     aria-expanded={showBankModal}
                   >
-                    <span>{selectedBank.name}</span>
+                    <span>
+                      {selectedBank ? selectedBank.name : "-- Select Bank --"}
+                    </span>
                     <i
                       className="bi bi-chevron-down down-arrow"
                       aria-hidden="true"
@@ -182,7 +184,6 @@ function PaymentView({ planSelected }) {
                   key={bank.code}
                   onClick={() => handleSelectBank(bank)}
                 >
-                  {/* <i className={`bi ${bank.icon}`} aria-hidden="true" /> */}
                   <img
                     src={bankLogo[bank.icon]}
                     alt={`${bank.name} logo`}

@@ -172,6 +172,7 @@
           border: none !important;
           font-size: 14px;
           text-align: right;
+          min-height: 33px;
         }
         .form-control:focus {
           box-shadow: none !important;
@@ -296,6 +297,10 @@
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
     position: relative;
     z-index: 11;
+
+    &.to-hide {
+      z-index: 0;
+    }
 
     &.basic {
       .badge-icon {

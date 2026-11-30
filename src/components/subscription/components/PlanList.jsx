@@ -20,7 +20,10 @@ function PlanList({
         <div className="subscription-card mb-3" key={plan.type}>
           <div className="subscription-card-header d-flex justify-content-between">
             <div className="subscription-badge-wrapper">
-              <span className={plan.type}>
+              <span
+                className={plan.type + (plan.toHide ? " to-hide" : "")}
+                onClick={() => onSelectPlan(plan)}
+              >
                 <i className="badge-icon">{plan.badge}</i> {plan.title}
               </span>
               <p>{plan.description}</p>
@@ -43,7 +46,15 @@ function PlanList({
               </button>
             </div>
             <div className="d-flex justify-content-between">
-              <div className="features-wrapper">
+              <div
+                className="features-wrapper"
+                onClick={() =>
+                  setExpandedPlans((previous) => ({
+                    ...previous,
+                    [plan.type]: !previous[plan.type],
+                  }))
+                }
+              >
                 {plan.features
                   .slice(0, expandedPlans[plan.type] ? undefined : 2)
                   .map((feature, index) => (

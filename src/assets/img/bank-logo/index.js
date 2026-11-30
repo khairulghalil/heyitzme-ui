@@ -7,14 +7,14 @@ import bankOfChina from "./bankOfChina.png";
 import bankRakyat from "./bankRakyat.png";
 import bsn from "./bsn.png";
 import cimbBank from "./cimbBank.png";
-// import citibank from "./citibank.png";
-// import deutscheBank from "./deutscheBank.png";
+import citibank from "./citibank.png";
+import deutscheBank from "./deutscheBank.png";
 import hsbcBank from "./hsbcBank.png";
 import hongLeongBank from "./hongLeongBank.png";
-// import kafDigitalBank from "./kafDigitalBank.png";
+import kafDigitalBank from "./kafDigitalBank.png";
 import kuwaitFinanceHouse from "./kuwaitFinanceHouse.png";
 import maybank from "./maybank.png";
-// import mbsbBank from "./mbsbBank.png";
+import mbsbBank from "./mbsbBank.png";
 import ocbcBank from "./ocbcBank.png";
 import publicBank from "./publicBank.png";
 import rhbBank from "./rhbBank.png";
@@ -32,14 +32,14 @@ export {
   bankRakyat,
   bsn,
   cimbBank,
-  //   citibank,
-  //   deutscheBank,
+  citibank,
+  deutscheBank,
   hsbcBank,
   hongLeongBank,
-  //   kafDigitalBank,
+  kafDigitalBank,
   kuwaitFinanceHouse,
   maybank,
-  //   mbsbBank,
+  mbsbBank,
   ocbcBank,
   publicBank,
   rhbBank,
