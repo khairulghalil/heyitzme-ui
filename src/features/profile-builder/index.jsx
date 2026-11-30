@@ -642,7 +642,7 @@ function ProfileBuilder({ type }) {
       <Subscription
         show={true}
         onHide={() => setShowSubscription(false)}
-        type="update"
+        type="create"
         selectedPlan={"basic"}
       />
 

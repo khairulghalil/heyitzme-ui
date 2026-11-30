@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Offcanvas } from "react-bootstrap";
+import { Offcanvas, Modal } from "react-bootstrap";
 import { useToast, Loader } from "..";
 import * as logo from "../../assets/img/logo";
 import "./subscription.scss";
@@ -12,6 +12,8 @@ function Subscription({ show, onHide, type, selectedPlan }) {
   const [subscriptionData, setSubscriptionData] = useState([]);
   const [planSelected, setPlanSelected] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [showConfirmPlanModal, setShowConfirmPlanModal] = useState(false);
+  const [planToConfirm, setPlanToConfirm] = useState(null);
 
   useEffect(() => {
     if (!show) return undefined;
@@ -35,21 +37,21 @@ function Subscription({ show, onHide, type, selectedPlan }) {
 
     priorityCheck();
 
-    setPlanSelected({
-      type: "pro",
-      title: "Pro Plan",
-      description: "Paid plan with advanced features.",
-      badge: "✦",
-      price: "RM 45",
-      period: "Per Year",
-      features: [
-        "Upload custom logo feature",
-        "Unlock 2 additional sections",
-        "Up to 10 font styles to choose",
-        "Basic Plan features included",
-      ],
-      toHide: false,
-    });
+    // setPlanSelected({
+    //   type: "pro",
+    //   title: "Pro Plan",
+    //   description: "Paid plan with advanced features.",
+    //   badge: "✦",
+    //   price: "RM 45",
+    //   period: "Per Year",
+    //   features: [
+    //     "Upload custom logo feature",
+    //     "Unlock 2 additional sections",
+    //     "Up to 10 font styles to choose",
+    //     "Basic Plan features included",
+    //   ],
+    //   toHide: false,
+    // });
 
     return () => {
       body.style.position = previousStyles.bodyPosition;
@@ -66,7 +68,7 @@ function Subscription({ show, onHide, type, selectedPlan }) {
       {
         type: "basic",
         title: "Basic Plan",
-        description: "Free plan with basic features.",
+        description: "Valid until 16 August 2026",
         badge: "✦",
         price: "RM 35",
         period: "Per Year",
@@ -141,20 +143,23 @@ function Subscription({ show, onHide, type, selectedPlan }) {
     setSubscriptionData(rearrangedSubscriptionData);
   };
 
-  const handlePlanSelection = (planType) => {
-    const selected = subscriptionData.find((plan) => plan.type === planType);
-    if (selected) {
-      setIsLoading(true);
-      setTimeout(() => {
-        setIsLoading(false);
-        setPlanSelected(selected);
-      }, 700);
-    }
+  const handleConfirmPlan = () => {
+    setShowConfirmPlanModal(false);
+    setIsLoading(true);
+    setTimeout(() => {
+      setIsLoading(false);
+      setPlanSelected(planToConfirm);
+    }, 700);
   };
 
   const onHideCanvas = () => {
     onHide();
     setTimeout(() => setExpandedPlans({}), 300);
+  };
+
+  const handleCloseConfirmModal = () => {
+    setShowConfirmPlanModal(false);
+    setPlanToConfirm(null);
   };
 
   return (
@@ -190,11 +195,7 @@ function Subscription({ show, onHide, type, selectedPlan }) {
             </div>
 
             {subscriptionData.map((plan) => (
-              <div
-                className="subscription-card mb-3"
-                key={plan.type}
-                onClick={() => handlePlanSelection(plan.type)}
-              >
+              <div className="subscription-card mb-3" key={plan.type}>
                 <div className="subscription-card-header d-flex justify-content-between">
                   <div className="subscription-badge-wrapper">
                     <span className={plan.type}>
@@ -203,8 +204,10 @@ function Subscription({ show, onHide, type, selectedPlan }) {
                     <p>{plan.description}</p>
                   </div>
                   <div className="price-wrapper">
-                    <h2>{plan.price}</h2>
-                    <p>{plan.period}</p>
+                    <h2 className={type === "update" ? "update-price" : ""}>
+                      {plan.price}
+                    </h2>
+                    {type === "create" && <p>{plan.period}</p>}
                   </div>
                 </div>
                 <div className="subscription-card-content">
@@ -214,7 +217,10 @@ function Subscription({ show, onHide, type, selectedPlan }) {
                     </h4>
                     <button
                       className="btn btn-secondary"
-                      onClick={() => handlePlanSelection(plan.type)}
+                      onClick={() => {
+                        setPlanToConfirm(plan);
+                        setShowConfirmPlanModal(true);
+                      }}
                     >
                       GET
                     </button>
@@ -282,7 +288,7 @@ function Subscription({ show, onHide, type, selectedPlan }) {
 
             <div className="subscription-card payment-wrapper mb-3">
               <div className="subscription-card-payment">
-                <div className="d-flex justify-content-between input-flex mt-4">
+                <div className="d-flex referral justify-content-between input-flex mt-4 mb-2">
                   <span className="key-label">Referral Code</span>
                   <div className="d-flex w-100">
                     <input
@@ -312,7 +318,7 @@ function Subscription({ show, onHide, type, selectedPlan }) {
 
                 <hr />
 
-                <div className="payment-info-wrapper">
+                <div className="payment-info-wrapper mt-4">
                   <div className="d-flex justify-content-between payment-info mt-2">
                     <p>Subscription Price</p>
                     <span>RM 25.00 x 1</span>
@@ -358,6 +364,56 @@ function Subscription({ show, onHide, type, selectedPlan }) {
           </Offcanvas.Body>
         )}
       </Offcanvas>
+
+      <Modal
+        show={showConfirmPlanModal}
+        onHide={() => setShowConfirmPlanModal(false)}
+        centered
+        className="confirmPlanModal"
+      >
+        <Modal.Body className="confirm-plan-body text-start p-4">
+          <div className="d-flex header-wrapper justify-content-between mb-4 pb-3">
+            <div className="d-flex">
+              <div className="icon me-3">
+                <i className="bi bi-info"></i>
+              </div>
+              <h2 className="modal-app-header align-self-center fw-bold">
+                Subscribe
+              </h2>
+            </div>
+            <div className="d-flex justify-content-center">
+              <div className="subscription-badge-wrapper confirm-badge text-end">
+                {planToConfirm && (
+                  <span className={`${planToConfirm.type} mb-0`}>
+                    <i className="badge-icon">{planToConfirm.badge}</i>{" "}
+                    {planToConfirm.title}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+          <p>Are you sure you want to subscribe to this plan?</p>
+          <span>
+            <i className="bi bi-exclamation-circle-fill me-2"></i>You cannot
+            downgrade your plan once payment is made. You can only downgrade
+            your plan on your next renewal.
+          </span>
+          <div className="d-flex justify-content-center gap-2">
+            <button
+              className="btn btn-secondary my-2 mt-3"
+              onClick={handleCloseConfirmModal}
+            >
+              No
+            </button>
+            <button
+              className="btn btn-primary my-2 mt-3"
+              onClick={handleConfirmPlan}
+            >
+              Yes
+            </button>
+          </div>
+        </Modal.Body>
+      </Modal>
     </>
   );
 }
