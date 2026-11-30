@@ -11,6 +11,7 @@ function Subscription({ show, onHide, type, selectedPlan }) {
   const [expandedPlans, setExpandedPlans] = useState({});
   const [subscriptionData, setSubscriptionData] = useState([]);
   const [planSelected, setPlanSelected] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (!show) return undefined;
@@ -34,21 +35,21 @@ function Subscription({ show, onHide, type, selectedPlan }) {
 
     priorityCheck();
 
-    // setPlanSelected({
-    //   type: "pro",
-    //   title: "Pro Plan",
-    //   description: "Paid plan with advanced features.",
-    //   badge: "✦",
-    //   price: "RM 45",
-    //   period: "Per Year",
-    //   features: [
-    //     "Upload custom logo feature",
-    //     "Unlock 2 additional sections",
-    //     "Up to 10 font styles to choose",
-    //     "Basic Plan features included",
-    //   ],
-    //   toHide: false,
-    // });
+    setPlanSelected({
+      type: "pro",
+      title: "Pro Plan",
+      description: "Paid plan with advanced features.",
+      badge: "✦",
+      price: "RM 45",
+      period: "Per Year",
+      features: [
+        "Upload custom logo feature",
+        "Unlock 2 additional sections",
+        "Up to 10 font styles to choose",
+        "Basic Plan features included",
+      ],
+      toHide: false,
+    });
 
     return () => {
       body.style.position = previousStyles.bodyPosition;
@@ -143,7 +144,11 @@ function Subscription({ show, onHide, type, selectedPlan }) {
   const handlePlanSelection = (planType) => {
     const selected = subscriptionData.find((plan) => plan.type === planType);
     if (selected) {
-      setPlanSelected(selected);
+      setIsLoading(true);
+      setTimeout(() => {
+        setIsLoading(false);
+        setPlanSelected(selected);
+      }, 700);
     }
   };
 
@@ -154,6 +159,7 @@ function Subscription({ show, onHide, type, selectedPlan }) {
 
   return (
     <>
+      {isLoading && <Loader />}
       <Offcanvas
         show={show}
         onHide={onHideCanvas}
@@ -190,7 +196,7 @@ function Subscription({ show, onHide, type, selectedPlan }) {
                 onClick={() => handlePlanSelection(plan.type)}
               >
                 <div className="subscription-card-header d-flex justify-content-between">
-                  <div className="badge-wrapper">
+                  <div className="subscription-badge-wrapper">
                     <span className={plan.type}>
                       <i className="badge-icon">{plan.badge}</i> {plan.title}
                     </span>
@@ -255,7 +261,7 @@ function Subscription({ show, onHide, type, selectedPlan }) {
           </Offcanvas.Body>
         ) : (
           <Offcanvas.Body className="subscription-body text-center pt-0">
-            <div className="subscription-title d-flex flex-column align-items-center mb-3">
+            <div className="subscription-title d-flex flex-column align-items-center mb-0">
               <span>Payment</span>
               <img
                 className="subscription-logo"
@@ -265,17 +271,90 @@ function Subscription({ show, onHide, type, selectedPlan }) {
               <p>Complete payment to activate your subscription</p>
             </div>
 
-            <div className="subscription-card mb-3">
-              <div className="subscription-card-header d-flex justify-content-end">
-                <div className="badge-wrapper small text-end">
-                  <span className={planSelected.type}>
-                    <i className="badge-icon">{planSelected.badge}</i>{" "}
-                    {planSelected.title}
+            <div className="d-flex justify-content-center">
+              <div className="subscription-badge-wrapper payment-badge text-end">
+                <span className={planSelected.type}>
+                  <i className="badge-icon">{planSelected.badge}</i>{" "}
+                  {planSelected.title}
+                </span>
+              </div>
+            </div>
+
+            <div className="subscription-card payment-wrapper mb-3">
+              <div className="subscription-card-payment">
+                <div className="d-flex justify-content-between input-flex mt-4">
+                  <span className="key-label">Referral Code</span>
+                  <div className="d-flex w-100">
+                    <input
+                      type="text"
+                      className="form-control text-uppercase"
+                    />
+                    <button className="btn btn-primary ms-2 search-ref-btn">
+                      <i className="bi bi-search"></i>
+                    </button>
+                  </div>
+                </div>
+                <div className="d-flex justify-content-between input-flex mt-2">
+                  <span className="key-label align-self-start subs-period">
+                    Subscription Period
                   </span>
+                  <div className="d-flex w-100 flex-column">
+                    <input
+                      type="text"
+                      className="form-control"
+                      value="1 Year 8 Months"
+                    />
+                    <p className="valid-until">
+                      Valid Until <span>16 August 2028</span>
+                    </p>
+                  </div>
+                </div>
+
+                <hr />
+
+                <div className="payment-info-wrapper">
+                  <div className="d-flex justify-content-between payment-info mt-2">
+                    <p>Subscription Price</p>
+                    <span>RM 25.00 x 1</span>
+                  </div>
+                  <div className="d-flex justify-content-between payment-info mt-2">
+                    <p>Promotion Discount</p>
+                    <span>RM 0</span>
+                  </div>
+                  <div className="d-flex justify-content-between payment-info mt-2">
+                    <p>Referral Discount</p>
+                    <span>RM 0</span>
+                  </div>
+                  <div className="d-flex justify-content-between payment-info total-price mt-2">
+                    <p>Total Price</p>
+                    <span>RM 25.00</span>
+                  </div>
+                </div>
+
+                <hr />
+
+                <div className="payment-method-wrapper mt-4">
+                  <div className="d-flex justify-content-between input-flex mt-2">
+                    <span className="key-label align-self-start subs-period">
+                      Payment Method
+                    </span>
+                    <div className="d-flex w-100 flex-column">
+                      <input
+                        type="text"
+                        className="form-control"
+                        value="Online Banking"
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div className="payment-body"></div>
             </div>
+            {/* <div className="d-flex align-items-center mt-3">
+              <input type="checkbox" id="terms" />
+              <label htmlFor="terms" className="ms-2">
+                I agree to the <a href="#">terms and conditions</a>
+              </label>
+            </div> */}
           </Offcanvas.Body>
         )}
       </Offcanvas>

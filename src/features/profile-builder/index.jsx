@@ -632,19 +632,19 @@ function ProfileBuilder({ type }) {
         />
       )}
 
-      <Subscription
+      {/* <Subscription
         show={showSubscription}
         onHide={() => setShowSubscription(false)}
         type="update"
         selectedPlan={selectedPlan}
-      />
+      /> */}
 
-      {/* <Subscription
+      <Subscription
         show={true}
         onHide={() => setShowSubscription(false)}
         type="update"
         selectedPlan={"basic"}
-      /> */}
+      />
 
       <Modal
         show={showConfirmModal}
