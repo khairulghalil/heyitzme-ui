@@ -106,7 +106,7 @@ const bankList = [
   },
   {
     code: "B2B1-BCBB0235",
-    name: "CIMB Bank",
+    name: "CIMB Clicks",
     active: true,
     category: "fpxb2b1",
     icon: "cimbBank",
@@ -176,14 +176,14 @@ const bankList = [
   },
   {
     code: "MB2U0227",
-    name: "Maybank",
+    name: "Maybank2u",
     active: true,
     category: "fpx",
     icon: "maybank",
   },
   {
     code: "B2B1-MBB0228",
-    name: "Maybank",
+    name: "Maybank2u",
     active: true,
     category: "fpxb2b1",
     icon: "maybank",

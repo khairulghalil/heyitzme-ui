@@ -7,7 +7,7 @@ import bankOfChina from "./bankOfChina.png";
 import bankRakyat from "./bankRakyat.png";
 import bsn from "./bsn.png";
 import cimbBank from "./cimbBank.png";
-import citibank from "./citibank.png";
+import citibank from "./citiBank.png";
 import deutscheBank from "./deutscheBank.png";
 import hsbcBank from "./hsbcBank.png";
 import hongLeongBank from "./hongLeongBank.png";
