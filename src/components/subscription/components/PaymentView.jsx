@@ -159,6 +159,7 @@ function PaymentView({ planSelected }) {
             <a href="#" target="_blank">
               Terms and Conditions
             </a>
+            .
           </label>
         </div>
         <div className="text-end py-2">

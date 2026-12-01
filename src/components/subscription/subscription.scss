@@ -130,7 +130,7 @@
             color: white;
             min-width: 130px !important;
             text-align: left;
-            font-size: 13px;
+            font-size: 14px;
             letter-spacing: 0.2px;
             margin-top: 6px;
 
@@ -184,7 +184,7 @@
           color: lightgrey;
         }
         .payment-info {
-          font-size: 13px;
+          font-size: 14px;
           color: white;
           p {
             font-weight: bold;
@@ -230,10 +230,11 @@
     .terms-agreement {
       input {
         margin: 3px 0 0;
+        accent-color: var(--primary-app-color);
       }
 
       label {
-        color: white;
+        color: grey;
         font-size: 14px;
 
         a {
