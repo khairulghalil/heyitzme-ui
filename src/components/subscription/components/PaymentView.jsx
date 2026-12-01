@@ -145,6 +145,30 @@ function PaymentView({ planSelected }) {
             </div>
           </div>
         </div>
+        <div className="d-flex align-items-start mt-4 mb-3 terms-agreement">
+          <input
+            type="checkbox"
+            id="terms-and-conditions"
+            onChange={(e) => setTermsAccepted(e.target.checked)}
+          />
+          <label
+            htmlFor="terms-and-conditions"
+            className="ms-2 mb-0 text-start"
+          >
+            I acknowledge that I have read, understood, and agree to the{" "}
+            <a href="#" target="_blank">
+              Terms and Conditions
+            </a>
+          </label>
+        </div>
+        <div className="text-end py-2">
+          <button
+            type="button"
+            className="btn btn-primary accent-theme submit-payment mb-3 py-2"
+          >
+            Proceed Payment
+          </button>
+        </div>
       </Offcanvas.Body>
 
       <Modal
