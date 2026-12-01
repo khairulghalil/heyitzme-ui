@@ -75,7 +75,7 @@ function PaymentView({ planSelected }) {
                 <input
                   type="text"
                   className="form-control"
-                  value="1 Year 8 Months"
+                  // value="1 Year 8 Months"
                 />
                 <p className="valid-until">
                   Valid Until <span>16 August 2028</span>
@@ -115,7 +115,7 @@ function PaymentView({ planSelected }) {
                   <input
                     type="text"
                     className="form-control"
-                    value="Online Banking"
+                    // value="Online Banking"
                   />
                 </div>
               </div>
@@ -151,7 +151,7 @@ function PaymentView({ planSelected }) {
         show={showBankModal}
         onHide={() => setShowBankModal(false)}
         centered
-        scroll={false}
+        // scroll={false}
         className="bank-picker-modal"
       >
         <Modal.Body>
