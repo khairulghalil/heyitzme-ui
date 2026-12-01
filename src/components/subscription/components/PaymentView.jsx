@@ -145,7 +145,7 @@ function PaymentView({ planSelected }) {
             </div>
           </div>
         </div>
-        <div className="d-flex align-items-start mt-4 mb-3 terms-agreement">
+        <div className="d-flex align-items-start mt-0 mb-3 terms-agreement">
           <input
             type="checkbox"
             id="terms-and-conditions"
@@ -164,7 +164,7 @@ function PaymentView({ planSelected }) {
         <div className="text-end py-2">
           <button
             type="button"
-            className="btn btn-primary accent-theme submit-payment mb-3 py-2"
+            className="btn btn-primary accent-theme submit-payment mb-3 py-2 px-4"
           >
             Proceed Payment
           </button>

@@ -55,6 +55,8 @@
       &.payment-wrapper {
         padding: 20px 15px !important;
         max-width: 100%;
+        position: relative;
+        bottom: 10px;
       }
 
       .subscription-card-header {
@@ -275,7 +277,7 @@
       font-size: 13px;
       padding: 15px 6px;
       position: relative;
-      top: 28px;
+      top: 20px;
       margin-top: 0;
 
       &.premium {
