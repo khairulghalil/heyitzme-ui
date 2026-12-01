@@ -88,7 +88,7 @@ function PaymentView({ planSelected }) {
             <div className="payment-info-wrapper mt-4">
               <div className="d-flex justify-content-between payment-info mt-2">
                 <p>Subscription Price</p>
-                <span>RM 25.00 x 1</span>
+                <span>RM 25 x 1</span>
               </div>
               <div className="d-flex justify-content-between payment-info mt-2">
                 <p>Promotion Discount</p>
