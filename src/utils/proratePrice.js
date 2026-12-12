@@ -21,7 +21,7 @@ export const proRatePrice = (subsData, currentPlan, startedAt, validUntil) => {
       "0";
 
     subsRaw.upgradePrice = upgradeFee;
-    subsRaw.period = `Until ${moment(validUntil).format("DD MMM YYYY")}`;
+    subsRaw.upgradePeriod = `Until ${moment(validUntil).format("DD MMM YYYY")}`;
   });
 
   return subsData;

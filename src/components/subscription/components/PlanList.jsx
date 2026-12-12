@@ -29,9 +29,19 @@ function PlanList({
               <p>{plan.description}</p>
             </div>
             <div className="price-wrapper">
-              {type === "update" && <h2>RM {plan.upgradePrice}</h2>}
-              {type === "create" && <h2>RM {plan.price}</h2>}
-              <p>{plan.period}</p>
+              {type === "update" && (
+                <>
+                  {" "}
+                  <h2>RM {plan.upgradePrice}</h2>
+                  <p>{plan.upgradePeriod}</p>
+                </>
+              )}
+              {type === "create" && (
+                <>
+                  <h2>RM {plan.price}</h2>
+                  <p>{plan.period}</p>
+                </>
+              )}
             </div>
           </div>
           <div className="subscription-card-content">

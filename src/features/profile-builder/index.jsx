@@ -77,7 +77,7 @@ function ProfileBuilder({ type }) {
   const [showAdditionalSectionList, setShowAdditionalSectionList] =
     useState(false);
   const [showThemeList, setShowThemeList] = useState(false);
-  const [subscriptionPrice, setSubscriptionPrice] = useState(null);
+  const [subscriptionPrice, setSubscriptionPrice] = useState({});
 
   const isDefaultBanner =
     !builderProfile?.bannerBg ||
@@ -369,7 +369,10 @@ function ProfileBuilder({ type }) {
         profile?.expiresAt,
       ).filter((sub) => sub.type === planUsed);
 
-      setSubscriptionPrice(upgradePrice[0]?.upgradePrice);
+      setSubscriptionPrice({
+        upgradePrice: upgradePrice[0]?.upgradePrice,
+        planPrice: upgradePrice[0]?.price,
+      });
     }
     setSelectedPlan(planUsed);
   }, [builderProfile?.plan, selectedThemePlan, selectedAdditionalSectionPlan]);
@@ -599,13 +602,17 @@ function ProfileBuilder({ type }) {
                         {selectedPlan}
                       </span>{" "}
                       plan to update. Upgrade now for only{" "}
-                      <span className="fw-bold">RM {subscriptionPrice}</span> ?
+                      <span className="fw-bold">
+                        RM {subscriptionPrice?.upgradePrice}
+                      </span>{" "}
+                      ?
                     </p>
 
                     <span className="plan-alert-subtext">
                       ** The price above is prorated based on your remaining
-                      current plan validity. Normal price of RM 45 per year will
-                      be charged upon your next renewal.
+                      current plan validity. Normal price of RM{" "}
+                      {subscriptionPrice?.planPrice} per year will be charged
+                      upon your next renewal.
                     </span>
 
                     <button
