@@ -383,12 +383,11 @@
       flex: 1;
       padding: 0 12px 8px;
       border: none;
-      color: lightgray;
+      color: darkgrey;
       background: white;
       cursor: pointer;
       margin: 0 30px;
       font-weight: 700;
-      letter-spacing: 0.5px;
       font-size: 17px;
       border-bottom: 3px solid white;
 
@@ -511,7 +510,6 @@
 
 .payment-dropdown {
   .dropdown-menu {
-    // letter-spacing: 0.5px;
     background: rgba(58, 58, 58, 0.92) !important;
     border: none;
     min-width: 10px;
@@ -530,14 +528,13 @@
       }
 
       &.active {
-        background-color: rgba(6, 126, 156, 0.12);
+        background-color: rgba(0, 0, 0, 0.3);
         color: white;
       }
     }
   }
 
   .payment-type-toggle {
-    // letter-spacing: 0.5px;
     padding-right: 12px;
     &::after {
       display: none !important;
