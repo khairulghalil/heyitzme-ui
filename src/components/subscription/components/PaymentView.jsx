@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
-import { Modal, Offcanvas } from "react-bootstrap";
+import { Dropdown, Modal, Offcanvas } from "react-bootstrap";
 import * as logo from "../../../assets/img/logo";
 import * as bankLogo from "../../../assets/img/bank-logo";
 import { bankList } from "../../../constants";
 
 const FPX_BANKS = bankList;
 
-function PaymentView({ planSelected }) {
+function PaymentView({ planSelected, type }) {
   const [selectedBank, setSelectedBank] = useState("");
   const [bankSearch, setBankSearch] = useState("");
   const [showBankModal, setShowBankModal] = useState(false);
   const [activeBankType, setActiveBankType] = useState("personal");
+  const [selectedPaymentType, setSelectedPaymentType] =
+    useState("onlineBanking");
+  const [selectedSubsPeriod, setSelectedSubsPeriod] = useState("1");
   const filteredBanks = FPX_BANKS.filter(
     (bank) =>
       bank.name.toLowerCase().includes(bankSearch.trim().toLowerCase()) &&
@@ -18,6 +21,36 @@ function PaymentView({ planSelected }) {
         ? bank.category === "fpx"
         : bank.category !== "fpx"),
   );
+
+  const paymentType = [
+    {
+      type: "onlineBanking",
+      label: "Online Banking",
+    },
+    {
+      type: "card",
+      label: "Card Payment",
+    },
+    {
+      type: "ewallet",
+      label: "eWallet",
+    },
+    {
+      type: "duitNowQR",
+      label: "DuitNow QR",
+    },
+  ];
+
+  const subsPeriod = [
+    {
+      type: "1",
+      label: "1 Year",
+    },
+    {
+      type: "2",
+      label: "2 Years",
+    },
+  ];
 
   useEffect(() => {
     if (!showBankModal) return undefined;
@@ -48,6 +81,21 @@ function PaymentView({ planSelected }) {
     setSelectedBank(bank);
     setShowBankModal(false);
     setBankSearch("");
+  };
+
+  const handleCloseBankModal = () => {
+    setShowBankModal(false);
+    setTimeout(() => {
+      setBankSearch("");
+
+      if (!selectedBank) {
+        setActiveBankType("personal");
+      } else {
+        setActiveBankType(
+          selectedBank?.category === "fpx" ? "personal" : "business",
+        );
+      }
+    }, 300);
   };
 
   return (
@@ -84,11 +132,47 @@ function PaymentView({ planSelected }) {
                 Subscription Period
               </span>
               <div className="d-flex w-100 flex-column">
-                <input
-                  type="text"
-                  className="form-control"
-                  value="1 Year 8 Months"
-                />
+                {type === "update" && (
+                  <input
+                    type="text"
+                    className="form-control subs-period-input"
+                    value="1 Year 7 Months"
+                    readOnly
+                  />
+                )}
+                {type === "create" && (
+                  <div className="payment-dropdown">
+                    <Dropdown>
+                      <Dropdown.Toggle
+                        id="payment-method"
+                        className="form-control w-100 payment-type-toggle"
+                        aria-label="Payment Method"
+                      >
+                        {
+                          subsPeriod.find(
+                            (method) => method.type === selectedSubsPeriod,
+                          )?.label
+                        }
+                        <i
+                          className="bi bi-chevron-down down-arrow"
+                          aria-hidden="true"
+                        />
+                      </Dropdown.Toggle>
+                      <Dropdown.Menu className="w-100">
+                        {subsPeriod.map((method) => (
+                          <Dropdown.Item
+                            key={method.type}
+                            active={method.type === selectedSubsPeriod}
+                            onClick={() => setSelectedSubsPeriod(method.type)}
+                          >
+                            {method.label}
+                          </Dropdown.Item>
+                        ))}
+                      </Dropdown.Menu>
+                    </Dropdown>
+                  </div>
+                )}
+
                 <p className="valid-until">
                   Valid Until <span>16 August 2028</span>
                 </p>
@@ -123,12 +207,35 @@ function PaymentView({ planSelected }) {
                 <span className="key-label align-self-start subs-period">
                   Payment Method
                 </span>
-                <div className="d-flex w-100 flex-column">
-                  <input
-                    type="text"
-                    className="form-control"
-                    value="Online Banking"
-                  />
+                <div className="d-flex w-100 flex-column payment-dropdown">
+                  <Dropdown>
+                    <Dropdown.Toggle
+                      id="payment-method"
+                      className="form-control w-100 payment-type-toggle"
+                      aria-label="Payment Method"
+                    >
+                      {
+                        paymentType.find(
+                          (method) => method.type === selectedPaymentType,
+                        )?.label
+                      }
+                      <i
+                        className="bi bi-chevron-down down-arrow"
+                        aria-hidden="true"
+                      />
+                    </Dropdown.Toggle>
+                    <Dropdown.Menu className="w-100">
+                      {paymentType.map((method) => (
+                        <Dropdown.Item
+                          key={method.type}
+                          active={method.type === selectedPaymentType}
+                          onClick={() => setSelectedPaymentType(method.type)}
+                        >
+                          {method.label}
+                        </Dropdown.Item>
+                      ))}
+                    </Dropdown.Menu>
+                  </Dropdown>
                 </div>
               </div>
               <div className="d-flex justify-content-between input-flex mt-2">
@@ -186,7 +293,7 @@ function PaymentView({ planSelected }) {
 
       <Modal
         show={showBankModal}
-        onHide={() => setShowBankModal(false)}
+        onHide={handleCloseBankModal}
         centered
         // scroll={false}
         className="bank-picker-modal"
@@ -241,9 +348,6 @@ function PaymentView({ planSelected }) {
                     className="bank-logo img-fluid"
                   />
                   <span>{bank.name}</span>
-                  <span className="bank-type">
-                    {bank.category === "fpx" ? "Personal" : "Business"}
-                  </span>
                 </button>
               ))
             ) : (

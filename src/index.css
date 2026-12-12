@@ -275,3 +275,7 @@ header .navbar-toggler {
     }
   }
 }
+
+.no-caret {
+  caret-color: transparent;
+}

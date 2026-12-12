@@ -138,6 +138,12 @@
               margin-top: 6px;
             }
           }
+
+          .form-control.subs-period-input {
+            caret-color: transparent;
+            color: darkgray !important;
+          }
+
           .search-ref-btn {
             font-size: 13px;
             min-width: 33px !important;
@@ -439,11 +445,6 @@
       width: 40px;
       object-fit: contain;
     }
-    .bank-type {
-      color: rgb(179, 178, 178);
-      margin-left: auto;
-      font-size: 14px;
-    }
 
     &.active {
       background: rgba(6, 126, 156, 0.12);
@@ -504,6 +505,42 @@
       background-color: var(--primary-app-color);
       color: white;
       font-size: 30px;
+    }
+  }
+}
+
+.payment-dropdown {
+  .dropdown-menu {
+    // letter-spacing: 0.5px;
+    background: rgba(58, 58, 58, 0.92) !important;
+    border: none;
+    min-width: 10px;
+    margin-right: 10px !important;
+
+    .dropdown-item {
+      text-align: right;
+      color: white;
+      font-size: 14px;
+      padding: 10px 20px;
+
+      &:hover,
+      &:focus {
+        background-color: transparent;
+        color: white;
+      }
+
+      &.active {
+        background-color: rgba(6, 126, 156, 0.12);
+        color: white;
+      }
+    }
+  }
+
+  .payment-type-toggle {
+    // letter-spacing: 0.5px;
+    padding-right: 12px;
+    &::after {
+      display: none !important;
     }
   }
 }

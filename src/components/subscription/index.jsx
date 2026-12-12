@@ -194,7 +194,7 @@ function Subscription({ show, onHide, type, selectedPlan }) {
             }}
           />
         ) : (
-          <PaymentView planSelected={planSelected} />
+          <PaymentView planSelected={planSelected} type={type} />
         )}
       </Offcanvas>
 
