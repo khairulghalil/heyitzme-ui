@@ -70,11 +70,18 @@ const bankList = [
     icon: "bankIslam",
   },
   {
-    code: "BOCM01",
-    name: "Bank of China",
+    code: "BMMB0341",
+    name: "Bank Muamalat",
     active: true,
     category: "fpx",
-    icon: "bankOfChina",
+    icon: "bankMuamalat",
+  },
+  {
+    code: "B2B1-BMMB0342",
+    name: "Bank Muamalat",
+    active: true,
+    category: "fpxb2b1",
+    icon: "bankMuamalat",
   },
   {
     code: "BKRM0602",
@@ -89,6 +96,13 @@ const bankList = [
     active: true,
     category: "fpxb2b1",
     icon: "bankRakyat",
+  },
+  {
+    code: "BOCM01",
+    name: "Bank of China",
+    active: true,
+    category: "fpx",
+    icon: "bankOfChina",
   },
   {
     code: "BSN0601",
@@ -271,20 +285,6 @@ const bankList = [
     active: true,
     category: "fpxb2b1",
     icon: "uob",
-  },
-  {
-    code: "BMMB0341",
-    name: "Bank Muamalat",
-    active: true,
-    category: "fpx",
-    icon: "bankMuamalat",
-  },
-  {
-    code: "B2B1-BMMB0342",
-    name: "Bank Muamalat",
-    active: true,
-    category: "fpxb2b1",
-    icon: "bankMuamalat",
   },
 ];
 

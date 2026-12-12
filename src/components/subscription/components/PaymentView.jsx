@@ -10,8 +10,13 @@ function PaymentView({ planSelected }) {
   const [selectedBank, setSelectedBank] = useState("");
   const [bankSearch, setBankSearch] = useState("");
   const [showBankModal, setShowBankModal] = useState(false);
-  const filteredBanks = FPX_BANKS.filter((bank) =>
-    bank.name.toLowerCase().includes(bankSearch.trim().toLowerCase()),
+  const [activeBankType, setActiveBankType] = useState("personal");
+  const filteredBanks = FPX_BANKS.filter(
+    (bank) =>
+      bank.name.toLowerCase().includes(bankSearch.trim().toLowerCase()) &&
+      (activeBankType === "personal"
+        ? bank.category === "fpx"
+        : bank.category !== "fpx"),
   );
 
   useEffect(() => {
@@ -31,6 +36,13 @@ function PaymentView({ planSelected }) {
       document.removeEventListener("touchmove", preventBackgroundScroll);
     };
   }, [showBankModal]);
+
+  useEffect(() => {
+    const bankListElement = document.querySelector(".bank-picker-list");
+    if (bankListElement) {
+      bankListElement.scrollTop = 0;
+    }
+  }, [activeBankType]);
 
   const handleSelectBank = (bank) => {
     setSelectedBank(bank);
@@ -180,9 +192,23 @@ function PaymentView({ planSelected }) {
         className="bank-picker-modal"
       >
         <Modal.Body>
+          <div className="bank-type mb-4 d-flex justify-content-between align-items-center">
+            <button
+              className={`bank-type-btn ${activeBankType === "personal" ? "active" : ""}`}
+              onClick={() => setActiveBankType("personal")}
+            >
+              Personal
+            </button>
+            <button
+              className={`bank-type-btn ${activeBankType === "business" ? "active" : ""}`}
+              onClick={() => setActiveBankType("business")}
+            >
+              Business
+            </button>
+          </div>
           <div className="bank-search-field mb-3">
             <input
-              type="search"
+              type="text"
               className="form-control search-bank"
               placeholder="Search bank name"
               aria-label="Search bank name"
