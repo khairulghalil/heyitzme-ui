@@ -361,7 +361,7 @@ function ProfileSettings() {
                 </div>
                 <div className="input text-start col-10">
                   <div className="d-flex justify-content-between align-items-center">
-                    <p>Date Joined</p>
+                    <p>Started At</p>
                   </div>
                   <span>{moment(profile.createdAt).format("DD MMM YYYY")}</span>
                 </div>

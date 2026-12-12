@@ -637,6 +637,8 @@ function ProfileBuilder({ type }) {
         onHide={() => setShowSubscription(false)}
         type="update"
         selectedPlan={selectedPlan}
+        currentPlan={profile?.plan}
+        startedAt={profile?.createdAt}
         validUntil={profile?.expiresAt}
       />
 

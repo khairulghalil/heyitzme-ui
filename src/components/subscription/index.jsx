@@ -1,11 +1,20 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Offcanvas } from "react-bootstrap";
+import moment from "moment";
 import { useToast, Loader } from "..";
 import { PlanList, PaymentView, ConfirmPlanModal } from "./components";
 import "./subscription.scss";
 
-function Subscription({ show, onHide, type, selectedPlan, validUntil }) {
+function Subscription({
+  show,
+  onHide,
+  type,
+  selectedPlan,
+  currentPlan,
+  startedAt,
+  validUntil,
+}) {
   const { showToast } = useToast();
   const dispatch = useDispatch();
   const [expandedPlans, setExpandedPlans] = useState({});
@@ -63,6 +72,34 @@ function Subscription({ show, onHide, type, selectedPlan, validUntil }) {
     };
   }, [show]);
 
+  const proratePrice = (subsData) => {
+    const yearSubcribed = moment(validUntil).diff(moment(startedAt), "years");
+    const currentPrice =
+      Number(subsData.find((sub) => sub.type === currentPlan)?.price) *
+      yearSubcribed;
+
+    subsData.map((subsRaw) => {
+      const newPrice = Number(subsRaw.price * yearSubcribed);
+      const totalDays = moment(validUntil).diff(moment(startedAt), "days");
+      const remainingDays = Math.max(
+        0,
+        moment(validUntil).startOf("day").diff(moment().startOf("day"), "days"),
+      );
+
+      const priceDifference = newPrice - currentPrice;
+
+      const upgradeFee =
+        ((priceDifference * remainingDays) / totalDays)
+          .toFixed(2)
+          .slice(0, -1) + "0";
+
+      subsRaw.price = upgradeFee;
+      subsRaw.period = `Until ${moment(validUntil).format("DD MMM YYYY")}`;
+    });
+
+    return subsData;
+  };
+
   const priorityCheck = () => {
     const subscriptionDataRaw = [
       {
@@ -70,7 +107,7 @@ function Subscription({ show, onHide, type, selectedPlan, validUntil }) {
         title: "Basic Plan",
         description: "Valid until 16 August 2026",
         badge: "✦",
-        price: "RM 35",
+        price: "35",
         period: "Per Year",
         features: [
           "Custom banner",
@@ -85,7 +122,7 @@ function Subscription({ show, onHide, type, selectedPlan, validUntil }) {
         title: "Pro Plan",
         description: "Paid plan with advanced features.",
         badge: "✦",
-        price: "RM 45",
+        price: "45",
         period: "Per Year",
         features: [
           "Upload custom logo feature",
@@ -100,7 +137,7 @@ function Subscription({ show, onHide, type, selectedPlan, validUntil }) {
         title: "Premium Plan",
         description: "Paid plan with advanced features.",
         badge: "♛",
-        price: "RM 50",
+        price: "50",
         period: "Per Year",
         features: [
           "Unlock verified badge",
@@ -139,6 +176,12 @@ function Subscription({ show, onHide, type, selectedPlan, validUntil }) {
       .sort(
         (a, b) => priorityOrder.indexOf(a.type) - priorityOrder.indexOf(b.type),
       );
+
+    if (type === "update") {
+      const updatedSubscriptionData = proratePrice(rearrangedSubscriptionData);
+      setSubscriptionData(updatedSubscriptionData);
+      return;
+    }
 
     setSubscriptionData(rearrangedSubscriptionData);
   };

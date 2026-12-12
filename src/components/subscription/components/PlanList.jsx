@@ -1,5 +1,4 @@
 import { Offcanvas } from "react-bootstrap";
-import moment from "moment";
 import * as logo from "../../../assets/img/logo";
 
 function PlanList({
@@ -31,11 +30,8 @@ function PlanList({
               <p>{plan.description}</p>
             </div>
             <div className="price-wrapper">
-              <h2>{plan.price}</h2>
-              {type === "update" && (
-                <p>Until {moment(validUntil).format("DD MMM YYYY")}</p>
-              )}
-              {type === "create" && <p>{plan.period}</p>}
+              <h2>RM {plan.price}</h2>
+              <p>{plan.period}</p>
             </div>
           </div>
           <div className="subscription-card-content">
