@@ -4,6 +4,7 @@ import { copyToClipboard } from "./clipboard";
 import { extractResponseData } from "./extractResponse";
 import { setToken, getToken, removeToken, isAuthenticated } from "./token";
 import { getCroppedImageFile } from "./image";
+import { proRatePrice } from "./proratePrice";
 
 export {
   saveContact,
@@ -15,4 +16,5 @@ export {
   removeToken,
   isAuthenticated,
   getCroppedImageFile,
+  proRatePrice,
 };

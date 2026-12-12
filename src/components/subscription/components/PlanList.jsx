@@ -7,7 +7,6 @@ function PlanList({
   setExpandedPlans,
   type,
   onSelectPlan,
-  validUntil,
 }) {
   return (
     <Offcanvas.Body className="subscription-body text-center pt-0">
@@ -30,7 +29,8 @@ function PlanList({
               <p>{plan.description}</p>
             </div>
             <div className="price-wrapper">
-              <h2>RM {plan.price}</h2>
+              {type === "update" && <h2>RM {plan.upgradePrice}</h2>}
+              {type === "create" && <h2>RM {plan.price}</h2>}
               <p>{plan.period}</p>
             </div>
           </div>

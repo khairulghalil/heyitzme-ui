@@ -7,7 +7,13 @@ import {
   selectUpdProfileLoading,
 } from "../../store/profile/selectors";
 import { updateProfile } from "../../store/profile/actions";
-import { applyTheme, isAuthenticated, getCroppedImageFile } from "../../utils";
+import {
+  applyTheme,
+  isAuthenticated,
+  getCroppedImageFile,
+  proRatePrice,
+} from "../../utils";
+import { subscriptionPlan } from "../../constants";
 import {
   Footer,
   ConfirmModal,
@@ -71,6 +77,8 @@ function ProfileBuilder({ type }) {
   const [showAdditionalSectionList, setShowAdditionalSectionList] =
     useState(false);
   const [showThemeList, setShowThemeList] = useState(false);
+  const [subscriptionPrice, setSubscriptionPrice] = useState(null);
+
   const isDefaultBanner =
     !builderProfile?.bannerBg ||
     builderProfile.bannerBg.startsWith("banners/default/");
@@ -352,6 +360,17 @@ function ProfileBuilder({ type }) {
       planUsed = "premium";
     }
 
+    if (builderProfile?.plan !== planUsed) {
+      const subsPlanRaw = JSON.parse(JSON.stringify(subscriptionPlan));
+      const upgradePrice = proRatePrice(
+        subsPlanRaw,
+        profile?.plan,
+        profile?.createdAt,
+        profile?.expiresAt,
+      ).filter((sub) => sub.type === planUsed);
+
+      setSubscriptionPrice(upgradePrice[0]?.upgradePrice);
+    }
     setSelectedPlan(planUsed);
   }, [builderProfile?.plan, selectedThemePlan, selectedAdditionalSectionPlan]);
 
@@ -580,7 +599,7 @@ function ProfileBuilder({ type }) {
                         {selectedPlan}
                       </span>{" "}
                       plan to update. Upgrade now for only{" "}
-                      <span className="fw-bold">RM 10</span> ?
+                      <span className="fw-bold">RM {subscriptionPrice}</span> ?
                     </p>
 
                     <span className="plan-alert-subtext">

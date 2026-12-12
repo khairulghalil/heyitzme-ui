@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Offcanvas } from "react-bootstrap";
-import moment from "moment";
 import { useToast, Loader } from "..";
+import { subscriptionPlan } from "../../constants";
+import { proRatePrice } from "../../utils";
 import { PlanList, PaymentView, ConfirmPlanModal } from "./components";
 import "./subscription.scss";
 
@@ -72,82 +73,8 @@ function Subscription({
     };
   }, [show]);
 
-  const proratePrice = (subsData) => {
-    const yearSubcribed = moment(validUntil).diff(moment(startedAt), "years");
-    const currentPrice =
-      Number(subsData.find((sub) => sub.type === currentPlan)?.price) *
-      yearSubcribed;
-
-    subsData.map((subsRaw) => {
-      const newPrice = Number(subsRaw.price * yearSubcribed);
-      const totalDays = moment(validUntil).diff(moment(startedAt), "days");
-      const remainingDays = Math.max(
-        0,
-        moment(validUntil).startOf("day").diff(moment().startOf("day"), "days"),
-      );
-
-      const priceDifference = newPrice - currentPrice;
-
-      const upgradeFee =
-        ((priceDifference * remainingDays) / totalDays)
-          .toFixed(2)
-          .slice(0, -1) + "0";
-
-      subsRaw.price = upgradeFee;
-      subsRaw.period = `Until ${moment(validUntil).format("DD MMM YYYY")}`;
-    });
-
-    return subsData;
-  };
-
   const priorityCheck = () => {
-    const subscriptionDataRaw = [
-      {
-        type: "basic",
-        title: "Basic Plan",
-        description: "Valid until 16 August 2026",
-        badge: "✦",
-        price: "35",
-        period: "Per Year",
-        features: [
-          "Custom banner",
-          "Unlimited profile sharing",
-          "Up to 5 font styles to choose",
-          "Custom profile theme",
-        ],
-        toHide: false,
-      },
-      {
-        type: "pro",
-        title: "Pro Plan",
-        description: "Paid plan with advanced features.",
-        badge: "✦",
-        price: "45",
-        period: "Per Year",
-        features: [
-          "Upload custom logo feature",
-          "Unlock 2 additional sections",
-          "Up to 10 font styles to choose",
-          "Basic Plan features included",
-        ],
-        toHide: false,
-      },
-      {
-        type: "premium",
-        title: "Premium Plan",
-        description: "Paid plan with advanced features.",
-        badge: "♛",
-        price: "50",
-        period: "Per Year",
-        features: [
-          "Unlock verified badge",
-          "Up to 5 additional sections",
-          "Up to 15 font styles to choose",
-          "Pro Plan features included",
-        ],
-        toHide: false,
-      },
-    ];
+    const subscriptionDataRaw = JSON.parse(JSON.stringify(subscriptionPlan));
 
     const planConfig = {
       basic: {
@@ -178,7 +105,12 @@ function Subscription({
       );
 
     if (type === "update") {
-      const updatedSubscriptionData = proratePrice(rearrangedSubscriptionData);
+      const updatedSubscriptionData = proRatePrice(
+        rearrangedSubscriptionData,
+        currentPlan,
+        startedAt,
+        validUntil,
+      );
       setSubscriptionData(updatedSubscriptionData);
       return;
     }
