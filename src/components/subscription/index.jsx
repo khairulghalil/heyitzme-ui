@@ -5,7 +5,7 @@ import { useToast, Loader } from "..";
 import { PlanList, PaymentView, ConfirmPlanModal } from "./components";
 import "./subscription.scss";
 
-function Subscription({ show, onHide, type, selectedPlan }) {
+function Subscription({ show, onHide, type, selectedPlan, validUntil }) {
   const { showToast } = useToast();
   const dispatch = useDispatch();
   const [expandedPlans, setExpandedPlans] = useState({});
@@ -192,6 +192,7 @@ function Subscription({ show, onHide, type, selectedPlan }) {
               setPlanToConfirm(plan);
               setShowConfirmPlanModal(true);
             }}
+            validUntil={validUntil}
           />
         ) : (
           <PaymentView planSelected={planSelected} type={type} />

@@ -585,8 +585,8 @@ function ProfileBuilder({ type }) {
 
                     <span className="plan-alert-subtext">
                       ** The price above is prorated based on your remaining
-                      current plan validity. Normal price of RM 45 will be
-                      charged upon your next renewal.
+                      current plan validity. Normal price of RM 45 per year will
+                      be charged upon your next renewal.
                     </span>
 
                     <button
@@ -637,6 +637,7 @@ function ProfileBuilder({ type }) {
         onHide={() => setShowSubscription(false)}
         type="update"
         selectedPlan={selectedPlan}
+        validUntil={profile?.expiresAt}
       />
 
       {/* <Subscription
