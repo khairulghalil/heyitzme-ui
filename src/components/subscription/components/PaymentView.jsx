@@ -118,9 +118,9 @@ function PaymentView({ planSelected, type }) {
 
         <div className="subscription-card payment-wrapper mb-3">
           <div className="subscription-card-payment">
-            <div className="d-flex referral justify-content-between input-flex mt-4 mb-2">
+            <div className="d-flex justify-content-between input-flex mt-4 mb-2">
               <span className="key-label">Referral Code</span>
-              <div className="d-flex w-100">
+              <div className="d-flex referral">
                 <input type="text" className="form-control text-uppercase" />
                 <button className="btn btn-primary ms-2 search-ref-btn">
                   <i className="bi bi-search"></i>
@@ -131,7 +131,7 @@ function PaymentView({ planSelected, type }) {
               <span className="key-label align-self-start subs-period">
                 Subscription Period
               </span>
-              <div className="d-flex w-100 flex-column">
+              <div className="d-flex flex-column">
                 {type === "update" && (
                   <input
                     type="text"
@@ -207,7 +207,7 @@ function PaymentView({ planSelected, type }) {
                 <span className="key-label align-self-start subs-period">
                   Payment Method
                 </span>
-                <div className="d-flex w-100 flex-column payment-dropdown">
+                <div className="d-flex w-100 flex-column text-end payment-dropdown">
                   <Dropdown>
                     <Dropdown.Toggle
                       id="payment-method"
@@ -242,7 +242,7 @@ function PaymentView({ planSelected, type }) {
                 <span className="key-label align-self-start subs-period">
                   Preferred Bank
                 </span>
-                <div className="d-flex w-100 flex-column">
+                <div className="d-flex flex-column">
                   <button
                     type="button"
                     id="preferred-bank"
