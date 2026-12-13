@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Dropdown, Modal, Offcanvas } from "react-bootstrap";
+import moment from "moment";
+import { Loader, useToast } from "../../";
 import * as logo from "../../../assets/img/logo";
 import * as bankLogo from "../../../assets/img/bank-logo";
 import { bankList } from "../../../constants";
@@ -7,6 +9,7 @@ import { bankList } from "../../../constants";
 const FPX_BANKS = bankList;
 
 function PaymentView({ planSelected, type }) {
+  const { showToast } = useToast();
   const [selectedBank, setSelectedBank] = useState("");
   const [bankSearch, setBankSearch] = useState("");
   const [showBankModal, setShowBankModal] = useState(false);
@@ -14,6 +17,11 @@ function PaymentView({ planSelected, type }) {
   const [selectedPaymentType, setSelectedPaymentType] =
     useState("onlineBanking");
   const [selectedSubsPeriod, setSelectedSubsPeriod] = useState("1");
+  const [remainingPeriod, setRemainingPeriod] = useState(0);
+  const [referralDiscount, setReferralDiscount] = useState(0);
+  const [totalPrice, setTotalPrice] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
+
   const filteredBanks = FPX_BANKS.filter(
     (bank) =>
       bank.name.toLowerCase().includes(bankSearch.trim().toLowerCase()) &&
@@ -51,6 +59,37 @@ function PaymentView({ planSelected, type }) {
       label: "2 Years",
     },
   ];
+
+  useEffect(() => {
+    if (type === "update" && planSelected?.remainingDays) {
+      const duration = moment.duration(planSelected.remainingDays, "days");
+
+      const years = Math.floor(duration.asYears());
+      const months = Math.floor(duration.asMonths() % 12);
+
+      const value =
+        `${years > 0 ? `${years} Year ` : ""}${months > 0 ? `${months} Months` : ""}`.trim();
+
+      setRemainingPeriod(value);
+
+      setTotalPrice(planSelected?.upgradePrice);
+    } else if (type === "create") {
+      setTotalPrice(planSelected?.price);
+    }
+  }, [planSelected]);
+
+  useEffect(() => {
+    let toPay = 0;
+
+    if (type === "create") {
+      toPay =
+        planSelected?.price * Number(selectedSubsPeriod) - referralDiscount;
+    } else if (type === "update") {
+      toPay = planSelected?.upgradePrice;
+    }
+
+    setTotalPrice(toPay);
+  }, [selectedSubsPeriod, referralDiscount]);
 
   useEffect(() => {
     if (!showBankModal) return undefined;
@@ -98,8 +137,18 @@ function PaymentView({ planSelected, type }) {
     }, 300);
   };
 
+  const handleApplyReferral = () => {
+    setIsLoading(true);
+    setTimeout(() => {
+      setReferralDiscount(10);
+      showToast("Referral discount applied!", "success");
+      setIsLoading(false);
+    }, 1000);
+  };
+
   return (
     <>
+      <Loader show={isLoading} />
       <Offcanvas.Body className="subscription-body text-center pt-0">
         <div className="subscription-title d-flex flex-column align-items-center mb-0">
           <span>Payment</span>
@@ -118,16 +167,23 @@ function PaymentView({ planSelected, type }) {
 
         <div className="subscription-card payment-wrapper mb-3">
           <div className="subscription-card-payment">
-            <div className="d-flex justify-content-between input-flex mt-4 mb-2">
-              <span className="key-label">Referral Code</span>
-              <div className="d-flex referral">
-                <input type="text" className="form-control text-uppercase" />
-                <button className="btn btn-primary ms-2 search-ref-btn">
-                  <i className="bi bi-search"></i>
-                </button>
+            {type === "create" && (
+              <div className="d-flex justify-content-between input-flex mt-4 mb-2">
+                <span className="key-label">Referral Code</span>
+                <div className="d-flex referral">
+                  <input type="text" className="form-control text-uppercase" />
+                  <button
+                    className="btn btn-primary ms-2 search-ref-btn"
+                    onClick={handleApplyReferral}
+                  >
+                    <i className="bi bi-search"></i>
+                  </button>
+                </div>
               </div>
-            </div>
-            <div className="d-flex justify-content-between input-flex mt-2">
+            )}
+            <div
+              className={`d-flex justify-content-between input-flex ${type === "create" ? "mt-2" : "mt-4"}`}
+            >
               <span className="key-label align-self-start subs-period">
                 Subscription Period
               </span>
@@ -136,7 +192,7 @@ function PaymentView({ planSelected, type }) {
                   <input
                     type="text"
                     className="form-control subs-period-input"
-                    value="1 Year 7 Months"
+                    value={remainingPeriod}
                     readOnly
                   />
                 )}
@@ -174,7 +230,22 @@ function PaymentView({ planSelected, type }) {
                 )}
 
                 <p className="valid-until">
-                  Valid Until <span>16 August 2028</span>
+                  Valid Until{" "}
+                  {type === "update" && (
+                    <span>
+                      {moment(
+                        planSelected?.upgradePeriod,
+                        "DD MMM YYYY",
+                      ).format("DD MMMM YYYY")}
+                    </span>
+                  )}
+                  {type === "create" && (
+                    <span>
+                      {moment()
+                        .add(Number(selectedSubsPeriod), "year")
+                        .format("DD MMMM YYYY")}
+                    </span>
+                  )}
                 </p>
               </div>
             </div>
@@ -184,19 +255,28 @@ function PaymentView({ planSelected, type }) {
             <div className="payment-info-wrapper mt-4">
               <div className="d-flex justify-content-between payment-info mt-2">
                 <p>Subscription Price</p>
-                <span>RM 25 x 1</span>
+                {type === "update" && (
+                  <span>RM {planSelected?.upgradePrice}</span>
+                )}
+                {type === "create" && (
+                  <span>
+                    RM {planSelected?.price} x {selectedSubsPeriod}
+                  </span>
+                )}
               </div>
               <div className="d-flex justify-content-between payment-info mt-2">
                 <p>Promotion Discount</p>
-                <span>RM 0</span>
+                <span>- RM 0</span>
               </div>
-              <div className="d-flex justify-content-between payment-info mt-2">
-                <p>Referral Discount</p>
-                <span>RM 0</span>
-              </div>
+              {type === "create" && (
+                <div className="d-flex justify-content-between payment-info mt-2">
+                  <p>Referral Discount</p>
+                  <span>- RM {referralDiscount}</span>
+                </div>
+              )}
               <div className="d-flex justify-content-between payment-info total-price mt-2">
                 <p>Total Price</p>
-                <span>RM 25.00</span>
+                <span>RM {totalPrice}</span>
               </div>
             </div>
 

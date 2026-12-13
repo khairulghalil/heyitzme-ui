@@ -33,7 +33,7 @@ function PlanList({
                 <>
                   {" "}
                   <h2>RM {plan.upgradePrice}</h2>
-                  <p>{plan.upgradePeriod}</p>
+                  <p>Until {plan.upgradePeriod}</p>
                 </>
               )}
               {type === "create" && (

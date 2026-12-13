@@ -20,8 +20,9 @@ export const proRatePrice = (subsData, currentPlan, startedAt, validUntil) => {
       ((priceDifference * remainingDays) / totalDays).toFixed(2).slice(0, -1) +
       "0";
 
+    subsRaw.remainingDays = remainingDays;
     subsRaw.upgradePrice = upgradeFee;
-    subsRaw.upgradePeriod = `Until ${moment(validUntil).format("DD MMM YYYY")}`;
+    subsRaw.upgradePeriod = `${moment(validUntil).format("DD MMM YYYY")}`;
   });
 
   return subsData;
